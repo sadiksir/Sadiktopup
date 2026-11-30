@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sadik Store - Free Fire Topup</title>
+<meta name="theme-color" content="#040705">
+<meta name="description" content="Free Fire diamond topup, Level Up Pass, Membership and Profile Like. Fixed price. Pay with bKash, Nagad or Rocket.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310e582'/%3E%3Ctext x='32' y='45' font-size='38' font-weight='800' text-anchor='middle' font-family='Arial' fill='%23041008'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
+<style>html{background:#040705}body{margin:0;background:transparent;color:#F1F7F3;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}a{color:inherit}</style>
+<link rel="stylesheet" href="style.css?v=8.3" onerror="(window.SS_MISS=window.SS_MISS||[]).push('style.css')">
+</head>
+<body data-view="home">
+<noscript><p style="padding:90px 20px;text-align:center">Please enable JavaScript to use Sadik Store.</p></noscript>
+
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+<!-- STEP 1: name + logo + support -->
+<header class="top">
+  <div class="top-in">
+    <button class="brand" data-go="home" aria-label="Sadik Store home"><span class="lm" id="lm">S</span><b>Sadik <span>Store</span></b></button>
+    <nav class="nav" id="nav" aria-label="Menu">
+      <button data-go="home" class="on">Home</button>
+      <button data-go="topup">Topup</button>
+      <button data-like>Profile Like</button>
+      <button data-go="guild">Guild Glory</button>
+    </nav>
+    <a class="sup" id="waTop" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13" width="4.5" height="7" rx="2"/><rect x="17" y="13" width="4.5" height="7" rx="2"/><path d="M19 20c0 1.500-2 2-5 2"/></svg>Support</a>
+  </div>
+</header>
+
+<!-- STEP 2: moving updates -->
+<div class="mq" aria-label="Updates"><div class="mq-t" id="mq"></div></div>
+
+<main>
+  <!-- HOME -->
+  <section id="v-home" class="view on">
+    <div class="wrap">
+      <!-- STEP 3: big banners -->
+      <section class="sec">
+        <h2 class="h2">What do you need?</h2>
+        <div class="bns" id="bns"></div>
+      </section>
+      <section class="sec">
+        <h2 class="h2" style="font-size:22px">We accept</h2>
+        <div class="pays-strip" id="payStrip"></div>
+      </section>
+    </div>
+    <footer>Sadik Store &copy; 2026 &nbsp;<span class="fs">v8.3</span></footer>
+  </section>
+
+  <!-- TOPUP -->
+  <section id="v-topup" class="view">
+    <div class="wrap pg">
+      <h2 class="h2">Top up</h2>
+      <div class="brief">
+        <div>🆔 REQUIRED: <em>GAME ID CODE ONLY</em></div>
+        <div>📌 PRICE: <em>FIXED</em></div>
+      </div>
+      <div class="jump" id="jump">
+        <button data-jump="s-diamond">Diamond</button>
+        <button data-jump="s-member">Membership</button>
+        <button data-jump="s-level">Level Up Pass</button>
+      </div>
+      <section class="tsec" id="s-diamond"><h3 class="th">Diamond</h3><div class="grid" id="gDia"></div></section>
+      <section class="tsec" id="s-member"><h3 class="th">Membership</h3><div class="grid" id="gMem"></div></section>
+      <section class="tsec" id="s-level"><h3 class="th">Level Up Pass</h3><div class="grid" id="gLvl"></div></section>
+    </div>
+    <footer>Sadik Store &copy; 2026 &nbsp;<span class="fs">v8.3</span></footer>
+  </section>
+
+  <!-- GUILD -->
+  <section id="v-guild" class="view">
+    <div class="wrap pg">
+      <h2 class="h2">Guild Glory</h2>
+      <div class="soon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        <b>Coming soon</b>
+        <p class="p" style="margin:6px auto 0">Guild Glory packs will appear here.</p>
+      </div>
+    </div>
+    <footer>Sadik Store &copy; 2026 &nbsp;<span class="fs">v8.3</span></footer>
+  </section>
+</main>
+
+<nav class="dock" aria-label="Main menu">
+  <button data-go="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-go="topup"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6"/></svg>Topup</button>
+  <button data-like><svg viewBox="0 0 24 24"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>Like</button>
+  <button data-go="guild"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>Guild</button>
+</nav>
+
+<div class="sh" id="sh" aria-hidden="true">
+  <div class="sh-bd" data-close></div>
+  <div class="sh-pn" role="dialog" aria-modal="true"><div id="shBody"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js?v=8.3" onerror="(window.SS_MISS=window.SS_MISS||[]).push('data.js')"></script>
+<script src="script.js?v=8.3" onerror="(window.SS_MISS=window.SS_MISS||[]).push('script.js')"></script>
+<script>
+/* script.js na thakle blank na hoye bujhiye dibe (baki sob file na thakleo site cholbe) */
+if(!window.SS_READY){
+  var m=(window.SS_MISS||[]).join(", ")||"script.js";
+  document.querySelector("main").innerHTML='<div style="max-width:560px;margin:60px auto;padding:0 20px;text-align:center"><h2>Sadik Store</h2><p style="margin-top:10px;color:#93a89c">The site could not start. File not found or not updated: <b style="color:#ff6b7a">'+m+'</b>.<br>Upload all files from the same version, then open the site in an incognito tab.</p></div>';
+  var d=document.querySelector(".dock");if(d)d.style.display="none";
+}
+</script>
+</body>
+</html>

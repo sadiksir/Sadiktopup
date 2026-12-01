@@ -8,6 +8,9 @@
 var SK = window.SK = window.SK || {};
 var S = SK.site || {};
 var NAME = S.name || "SK Store";
+var UIDAPI = (S.uidApi || "").trim();
+if (UIDAPI && !/^https?:\/\//i.test(UIDAPI)) UIDAPI = "https://" + UIDAPI;
+UIDAPI = UIDAPI.replace(/\/+$/, "");
 var CATS = [
   { key: "topup", title: "Diamonds",    sub: "Free Fire diamond topup", icon: "gem",   file: "topup.js" },
   { key: "like",  title: "Profile Like", sub: "Grow your profile likes", icon: "heart", file: "like.js" },
@@ -114,25 +117,64 @@ function openOrder(it) {
     '<div class="sum"><span class="gm">' + icon + '</span><div><b>' + esc(name) + "</b><small>" + it.price + ' Tk each</small></div>' +
     '<div class="qty" ' + (it.single ? "hidden" : "") + '><button data-q="-1" aria-label="Less">−</button><input class="qi" type="number" value="1" min="1" max="99" inputmode="numeric" aria-label="Quantity"><button data-q="1" aria-label="More">+</button></div></div>' +
     '<div class="lbl">Game ID<em>CODE ONLY</em></div>' +
-    '<input class="in-t uid" type="text" inputmode="numeric" maxlength="14" placeholder="Example: 123456789" value="' + esc(saved) + '" aria-label="Game ID">' +
+    '<div class="uidrow"><input class="in-t uid" type="text" inputmode="numeric" maxlength="14" placeholder="Example: 123456789" value="' + esc(saved) + '" aria-label="Game ID">' +
+    (UIDAPI ? '<button class="chk" type="button">Check</button>' : "") + '</div>' +
+    '<p class="res" hidden></p>' +
     '<p class="err"></p>' +
     (can ? "" : '<p class="note">Ordering is not set up yet. Please come back soon.</p>') +
     '<button class="send" type="button"' + (can ? "" : " disabled") + '>Send order on WhatsApp<b class="tot">' + it.price + " Tk</b></button>";
 
   var q = function (s) { return $(s, shBody); };
-  var qi = q(".qi"), tot = q(".tot"), uid = q(".uid"), err = q(".err");
+  var qi = q(".qi"), tot = q(".tot"), uid = q(".uid"), err = q(".err"), res = q(".res"), chk = q(".chk"), ver = null;
+  function say(cls, t) { err.textContent = ""; res.hidden = !t; res.className = "res " + cls; res.textContent = t; }
+  function deepFind(obj, keys) {
+    var stack = [obj];
+    while (stack.length) {
+      var cur = stack.shift();
+      if (cur && typeof cur === "object") for (var k in cur) {
+        var val = cur[k];
+        if (keys.indexOf(k.toLowerCase()) > -1 && (typeof val === "string" || typeof val === "number") && String(val).trim() !== "") return val;
+        if (val && typeof val === "object") stack.push(val);
+      }
+    }
+    return null;
+  }
   function qty() { if (it.single) return 1; var n = parseInt(qi.value, 10); if (isNaN(n) || n < 1) n = 1; return Math.min(99, n); }
   function total() { return it.price * qty(); }
   function refresh() { tot.textContent = total() + " Tk"; }
   qi.addEventListener("input", function () { if (qi.value !== "") qi.value = qty(); refresh(); });
   qi.addEventListener("blur", function () { qi.value = qty(); refresh(); });
   $$("[data-q]", shBody).forEach(function (b) { b.addEventListener("click", function () { qi.value = Math.max(1, Math.min(99, qty() + parseInt(b.dataset.q, 10))); refresh(); vib(8); }); });
-  uid.addEventListener("input", function () { uid.value = uid.value.replace(/\D/g, ""); err.textContent = ""; });
+  uid.addEventListener("input", function () { uid.value = uid.value.replace(/\D/g, ""); err.textContent = ""; ver = null; say("", ""); });
+  uid.addEventListener("keydown", function (e) { if (e.key === "Enter" && chk) { e.preventDefault(); chk.click(); } });
+  if (chk) chk.addEventListener("click", function () {
+    var v = uid.value.trim(); ver = null;
+    if (!/^\d{6,14}$/.test(v)) return say("bad", "Enter a valid Game ID, 6 to 14 digits.");
+    chk.disabled = true; say("load", "Checking...");
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    var url = UIDAPI + (UIDAPI.indexOf("?") > -1 ? "&" : "/?") + "uid=" + encodeURIComponent(v) + (S.uidRegion ? "&region=" + encodeURIComponent(S.uidRegion) : "");
+    fetch(url, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+      return r.json().then(function (d) { return { r: r, d: d }; }, function () { return { r: r, d: null }; });
+    }).then(function (x) {
+      if (uid.value.trim() !== v) return;
+      if (x.r.ok && x.d) {
+        var info = x.d.AccountInfo || x.d;
+        var nm = info.AccountName || deepFind(x.d, ["accountname", "nickname", "name"]);
+        var lv = info.AccountLevel != null ? info.AccountLevel : deepFind(x.d, ["accountlevel", "level"]);
+        var rg = info.AccountRegion || "";
+        if (nm) { ver = { uid: v, name: String(nm) }; say("ok", "✓ " + nm + [lv ? " • Level " + lv : "", rg ? " • " + rg : ""].join("")); vib(12); }
+        else say("bad", "Player not found for this Game ID.");
+      } else if ([400, 402, 404].indexOf(x.r.status) > -1) say("bad", "Game ID is not correct or player not found.");
+      else say("bad", "Check failed (" + x.r.status + ")" + (x.d && x.d.error ? ": " + String(x.d.error).slice(0, 90) : "") + ". Try again.");
+    }).catch(function () { say("bad", "Check failed, could not reach the check server. Try again."); })
+      .then(function () { clearTimeout(to); chk.disabled = false; });
+  });
   q(".send").addEventListener("click", function () {
     var v = uid.value.trim();
     if (!/^\d{6,14}$/.test(v)) { err.textContent = "Enter a valid Game ID, 6 to 14 digits."; vib(30); return; }
+    if (UIDAPI && !(ver && ver.uid === v)) { err.textContent = "Press Check first. The player name must show up."; vib(30); return; }
     try { localStorage.setItem("sk_uid", v); } catch (e) {}
-    var text = "🛒 *NEW ORDER* (" + NAME + ")\n━━━━━━━━━━━━\n📦 Package: " + name + "\n🔢 Quantity: " + qty() + "\n💰 Total: " + total() + " Tk\n🆔 Game ID: " + v;
+    var text = "🛒 *NEW ORDER* (" + NAME + ")\n━━━━━━━━━━━━\n📦 Package: " + name + "\n🔢 Quantity: " + qty() + "\n💰 Total: " + total() + " Tk\n🆔 Game ID: " + v + (ver && ver.uid === v ? "\n👤 Name: " + ver.name : "");
     var url = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(text);
     var w = null; try { w = window.open(url, "_blank"); } catch (e) {}
     if (!w) window.location.href = url;

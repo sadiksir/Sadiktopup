@@ -7,7 +7,7 @@ SK.site = {
 
   /* WhatsApp number (country code shoho, + chhara). Example: 8801XXXXXXXXX
      Faka thakle order button kaj korbe na ar Support button dekhabe na. */
-  whatsapp: "",
+  whatsapp: "8801636376697",
 
   /* Hero er niche ekta ekta kore ghure ashbe */
   updates: [

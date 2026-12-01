@@ -212,3 +212,14 @@ footer .bad{color:var(--bad);font-weight:700}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* UID check */
+.uidrow{display:flex;gap:8px}
+.uidrow .in-t{flex:1;min-width:0}
+.chk{flex:none;padding:0 22px;border-radius:999px;background:#2bd9ff;color:#04141a;font-weight:800;font-size:16px}
+.chk:disabled{opacity:.6}
+.chk:active{transform:scale(.96)}
+.res{margin-top:10px;padding:11px 16px;border-radius:18px;border:1px solid;font-weight:700;font-size:14.5px;line-height:1.4}
+.res.ok{color:#b9ff4a;background:rgba(185,255,74,.1);border-color:rgba(185,255,74,.6)}
+.res.bad{color:#ffc3ca;background:rgba(255,122,138,.12);border-color:rgba(255,122,138,.6)}
+.res.load{color:#8be9ff;background:rgba(43,217,255,.1);border-color:rgba(43,217,255,.5)}

@@ -9,6 +9,11 @@ SK.site = {
      Faka thakle order button kaj korbe na ar Support button dekhabe na. */
   whatsapp: "8801636376697",
 
+  /* UID Check API (apnar Cloudflare Worker URL). Faka rakhle Check button thakbe na.
+     Kaj korle UID check kore player er nam dekhabe, ar WhatsApp order e nam jabe. */
+  uidApi: "https://web4.sadiksir36.workers.dev",
+  uidRegion: "",   /* chaile "BD" likhte paren, faka rakhle shob region try kore */
+
   /* Hero er niche ekta ekta kore ghure ashbe */
   updates: [
     "Free Fire diamond topup",

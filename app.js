@@ -142,7 +142,7 @@ function addToCart(id) {
 function openCart() {
   if (!cartCount()) return;
   clearTimeout(toastT); $("#toast").classList.remove("on");
-  var saved = ""; try { saved = localStorage.getItem("sk_uid") || ""; } catch (e) {}
+  var saved = "", savedWp = ""; try { saved = localStorage.getItem("sk_uid") || ""; savedWp = localStorage.getItem("sk_wp") || ""; } catch (e) {}
   var can = !!S.whatsapp;
   shBody.innerHTML =
     '<div class="mh"><h3>Your order</h3><button class="x" data-close aria-label="Close">✕</button></div>' +
@@ -152,6 +152,8 @@ function openCart() {
     '<div class="uidrow"><input class="in-t uid" type="text" inputmode="numeric" maxlength="14" placeholder="Example: 123456789" value="' + esc(saved) + '" aria-label="Game ID">' +
     (UIDAPI ? '<button class="chk" type="button">Check</button>' : "") + '</div>' +
     '<p class="res" hidden></p>' +
+    '<div class="lbl">WhatsApp number<em>YOUR NUMBER</em></div>' +
+    '<input class="in-t wp" type="tel" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX" value="' + esc(savedWp) + '" aria-label="Your WhatsApp number">' +
     '<p class="err"></p>' +
     (can ? "" : '<p class="note">Ordering is not set up yet. Please come back soon.</p>') +
     '<button class="send" type="button"' + (can ? "" : " disabled") + '>Send order on WhatsApp<b class="tot">0 Tk</b></button>';
@@ -176,7 +178,7 @@ function openCart() {
     q("#lines").innerHTML = CART_ORDER.map(function (id) {
       var it = ITEMS[id], n = CART[id];
       var icon = it.tier != null ? gem(TIER_HUE[Math.min(5, Math.max(0, it.tier))]) : (it.icon || catIcon(it._cat));
-      return '<div class="ln"><span class="gm">' + icon + '</span><div class="lt"><b>' + esc(itemName(it)) + '</b><small>' + it.price + ' Tk' + (it.single ? "" : " each") + '</small></div>' +
+      return '<div class="cline"><span class="gm">' + icon + '</span><div class="lt"><b>' + esc(itemName(it)) + '</b><small>' + it.price + ' Tk' + (it.single ? "" : " each") + '</small></div>' +
         (it.single ? "" : '<div class="qty"><button data-ql="' + esc(id) + '" data-d="-1" aria-label="Less">−</button><span class="qn">' + n + '</span><button data-ql="' + esc(id) + '" data-d="1" aria-label="More">+</button></div>') +
         '<b class="lp">' + it.price * n + ' Tk</b><button class="rm" data-rm="' + esc(id) + '" aria-label="Remove">✕</button></div>';
     }).join("");
@@ -191,6 +193,8 @@ function openCart() {
     vib(8); renderLines();
   });
 
+  var wp = q(".wp");
+  wp.addEventListener("input", function () { wp.value = wp.value.replace(/\D/g, ""); err.textContent = ""; });
   uid.addEventListener("input", function () { uid.value = uid.value.replace(/\D/g, ""); err.textContent = ""; ver = null; say("", ""); });
   uid.addEventListener("keydown", function (e) { if (e.key === "Enter" && chk) { e.preventDefault(); chk.click(); } });
   if (chk) chk.addEventListener("click", function () {
@@ -221,9 +225,11 @@ function openCart() {
     if (!cartCount()) return;
     if (!/^\d{6,14}$/.test(v)) { err.textContent = "Enter a valid Game ID, 6 to 14 digits."; vib(30); return; }
     if (UIDAPI && !(ver && ver.uid === v)) { err.textContent = "Press Check first. The player name must show up."; vib(30); return; }
-    try { localStorage.setItem("sk_uid", v); } catch (e) {}
+    var wpv = wp.value.trim();
+    if (!/^01\d{9}$/.test(wpv)) { err.textContent = "Enter your 11 digit WhatsApp number (01XXXXXXXXX)."; vib(30); return; }
+    try { localStorage.setItem("sk_uid", v); localStorage.setItem("sk_wp", wpv); } catch (e) {}
     var lines = CART_ORDER.map(function (id) { var it = ITEMS[id], n = CART[id]; return "📦 " + itemName(it) + " x" + n + " = " + it.price * n + " Tk"; });
-    var text = "🛒 *NEW ORDER* (" + NAME + ")\n━━━━━━━━━━━━\n" + lines.join("\n") + "\n━━━━━━━━━━━━\n💰 Total: " + cartTotal() + " Tk\n🆔 Game ID: " + v + (ver && ver.uid === v ? "\n👤 Name: " + ver.name : "");
+    var text = "🛒 *NEW ORDER* (" + NAME + ")\n━━━━━━━━━━━━\n" + lines.join("\n") + "\n━━━━━━━━━━━━\n💰 Total: " + cartTotal() + " Tk\n🆔 Game ID: " + v + (ver && ver.uid === v ? "\n👤 Name: " + ver.name : "") + "\n📱 WhatsApp: " + wpv;
     var url = "https://wa.me/" + S.whatsapp + "?text=" + encodeURIComponent(text);
     var w = null; try { w = window.open(url, "_blank"); } catch (e) {}
     if (!w) window.location.href = url;

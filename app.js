@@ -7,6 +7,7 @@
 
 var SK = window.SK = window.SK || {};
 var S = SK.site || {};
+var VER = "6";
 var NAME = S.name || "SK Store";
 var UIDAPI = (S.uidApi || "").trim();
 if (UIDAPI && !/^https?:\/\//i.test(UIDAPI)) UIDAPI = "https://" + UIDAPI;
@@ -32,7 +33,7 @@ function toast(t) { var el = $("#toast"); el.textContent = t; el.classList.add("
 var TIER_HUE = [88, 105, 125, 145, 162, 178];
 function gem(h) {
   function L(l) { return "hsl(" + h + ",85%," + l + "%)"; }
-  return '<svg viewBox="0 0 200 190" aria-hidden="true">' +
+  return '<svg viewBox="0 0 200 190" width="40" height="38" aria-hidden="true">' +
     '<polygon points="15,95 50,55 65,95" fill="' + L(56) + '"/><polygon points="50,55 150,55 135,95 65,95" fill="' + L(78) + '"/>' +
     '<polygon points="150,55 185,95 135,95" fill="' + L(48) + '"/><polygon points="15,95 65,95 100,178" fill="' + L(40) + '"/>' +
     '<polygon points="65,95 135,95 100,178" fill="' + L(62) + '"/><polygon points="135,95 185,95 100,178" fill="' + L(32) + '"/>' +
@@ -40,10 +41,10 @@ function gem(h) {
 }
 var ICON = {
   gem: function () { return gem(120); },
-  heart: function () { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z" fill="#b9ff4a"/><path d="M7 8.500a2.500 2.500 0 0 1 3-1.700" stroke="#fff" stroke-opacity=".6" stroke-width="1.200" fill="none" stroke-linecap="round"/></svg>'; },
-  crown: function () { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z" fill="#b9ff4a"/><path d="M5 19h14" stroke="#6aa80f" stroke-width="1.500"/></svg>'; },
-  star: function () { return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.500 6 20.900l1.300-6.700-5-4.700 6.800-.8z" fill="#b9ff4a"/></svg>'; },
-  cup: function () { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#b9ff4a" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'; }
+  heart: function () { return '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 21s-8-5.200-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 5.800-8 11-8 11z" fill="#b9ff4a"/><path d="M7 8.500a2.500 2.500 0 0 1 3-1.700" stroke="#fff" stroke-opacity=".6" stroke-width="1.200" fill="none" stroke-linecap="round"/></svg>'; },
+  crown: function () { return '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M3 8l4.500 4L12 5l4.500 7L21 8l-2 11H5z" fill="#b9ff4a"/><path d="M5 19h14" stroke="#6aa80f" stroke-width="1.500"/></svg>'; },
+  star: function () { return '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.700 1.300 6.700L12 17.500 6 20.900l1.300-6.700-5-4.700 6.800-.8z" fill="#b9ff4a"/></svg>'; },
+  cup: function () { return '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none" stroke="#b9ff4a" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>'; }
 };
 
 /* ---------- read lists (file na thakle null = Coming soon) ---------- */
@@ -307,8 +308,10 @@ safe(function () {
   var miss = (window.__miss || []).slice();
   var cssOk = true; try { cssOk = getComputedStyle(document.documentElement).getPropertyValue("--ss-css").trim() === "1"; } catch (e) {}
   if (!cssOk && miss.indexOf("style.css") < 0) miss.push("style.css");
+  var cv = ""; try { cv = getComputedStyle(document.documentElement).getPropertyValue("--ss-ver").trim(); } catch (e) {}
+  if (cssOk && cv !== VER) miss.push("style.css (old version, upload the new one)");
   var el = $("#fs");
-  el.innerHTML = esc(NAME) + " &copy; 2026" + (miss.length ? ' &nbsp;|&nbsp; <span class="bad">Not found: ' + esc(miss.join(", ")) + "</span>" : "");
+  el.innerHTML = esc(NAME) + " &copy; 2026 &nbsp;v" + VER + (miss.length ? ' &nbsp;|&nbsp; <span class="bad">Not found: ' + esc(miss.join(", ")) + "</span>" : "");
 }, "status");
 
 window.SK_READY = true;

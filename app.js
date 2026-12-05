@@ -369,7 +369,7 @@ safe(function () {
   var cv = ""; try { cv = getComputedStyle(document.documentElement).getPropertyValue("--ss-ver").trim(); } catch (e) {}
   if (cssOk && cv !== VER) miss.push("style.css (old version, upload the new one)");
   var el = $("#fs");
-  el.innerHTML = esc(NAME) + " &copy; 2026 &nbsp;v" + VER + (miss.length ? ' &nbsp;|&nbsp; <span class="bad">Not found: ' + esc(miss.join(", ")) + "</span>" : "");
+  el.innerHTML = esc(NAME) + " &copy; &nbsp;v" + VER + (miss.length ? ' &nbsp;|&nbsp; <span class="bad">Not found: ' + esc(miss.join(", ")) + "</span>" : "");
 }, "status");
 
 window.SK_READY = true;

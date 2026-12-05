@@ -7,7 +7,6 @@
 
 var SK = window.SK = window.SK || {};
 var S = SK.site || {};
-var VER = "7";
 var NAME = S.name || "SK Store";
 var UIDAPI = (S.uidApi || "").trim();
 if (UIDAPI && !/^https?:\/\//i.test(UIDAPI)) UIDAPI = "https://" + UIDAPI;

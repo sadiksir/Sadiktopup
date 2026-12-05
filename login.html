@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Login - SK Store</title>
+<meta name="theme-color" content="#050806">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--bg:#050806;--lime:#b9ff4a;--green:#19e07a;--line:rgba(185,255,74,.16);--bad:#ff7a8a;--mut:#9fb5a2}
+html{background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;color:#eef8ee;font:16px/1.5 Manrope,system-ui,sans-serif;display:grid;place-items:center;padding:20px;overflow-x:hidden;position:relative}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;will-change:transform}
+.b1{width:70vmax;height:70vmax;left:-25vmax;top:-25vmax;background:radial-gradient(circle,rgba(25,224,122,.28),transparent 62%);animation:f1 16s ease-in-out infinite alternate}
+.b2{width:60vmax;height:60vmax;right:-22vmax;bottom:-22vmax;background:radial-gradient(circle,rgba(185,255,74,.2),transparent 62%);animation:f2 19s ease-in-out infinite alternate}
+@keyframes f1{to{transform:translate(12vmax,10vmax) scale(1.1)}}
+@keyframes f2{to{transform:translate(-10vmax,-8vmax) scale(1.12)}}
+.box{width:100%;max-width:400px;padding:30px 26px 26px;border-radius:26px;border:1px solid var(--line);background:rgba(10,16,11,.78);box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.top{text-align:center;margin-bottom:22px}
+.lg{display:inline-grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--lime);color:#061008;font:800 22px Syne,sans-serif;margin-bottom:10px;overflow:hidden}
+.lg.has{background:none;width:auto;height:58px;border-radius:0}
+.lg img{height:58px;width:auto;max-width:90px;object-fit:contain;display:block}
+h1{font:800 26px Syne,sans-serif}
+.top p{color:var(--mut);font-size:14px;margin-top:2px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:rgba(255,255,255,.05);margin-bottom:20px}
+.tabs button{padding:10px;border:0;border-radius:11px;background:none;color:var(--mut);font:700 15px Manrope,sans-serif;cursor:pointer;transition:.2s}
+.tabs button.on{background:var(--lime);color:#061008}
+label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:0 0 6px 2px}
+.f{margin-bottom:16px;position:relative}
+input{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#fff;font:600 16px Manrope,sans-serif;outline:none;transition:.2s}
+input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(185,255,74,.15)}
+.pw input{padding-right:62px}
+.eye{position:absolute;right:6px;bottom:6px;height:34px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.07);color:var(--mut);font:700 12px Manrope,sans-serif;cursor:pointer}
+.hint{font-size:12px;color:var(--mut);margin:-8px 0 14px 2px}
+.err{min-height:20px;color:var(--bad);font-size:14px;font-weight:600;margin-bottom:10px}
+.go{width:100%;padding:15px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--lime),var(--green));color:#061008;font:800 16px Manrope,sans-serif;cursor:pointer;transition:transform .15s,opacity .2s}
+.go:active{transform:scale(.98)}
+.go[disabled]{opacity:.55;cursor:wait}
+.back{display:block;text-align:center;margin-top:18px;color:var(--mut);font-size:14px;font-weight:600;text-decoration:none}
+.back:hover{color:var(--lime)}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+.off{padding:14px;border-radius:14px;border:1px solid rgba(255,122,138,.4);color:var(--bad);font-size:14px;text-align:center}
+@media (prefers-reduced-motion:reduce){.bg i{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i></div>
+
+<main class="box">
+  <div class="top">
+    <span class="lg" id="lg">SK</span>
+    <h1 id="ttl">Welcome back</h1>
+    <p id="sub">Log in to your SK Store account</p>
+  </div>
+
+  <div id="off" class="off" hidden>Login is not set up yet. The owner needs to add <b>authApi</b> in data.js.</div>
+
+  <div id="form">
+    <div class="tabs" role="tablist">
+      <button type="button" class="on" data-m="login" role="tab">Log in</button>
+      <button type="button" data-m="signup" role="tab">Sign up</button>
+    </div>
+    <form id="fm" novalidate autocomplete="on">
+      <div class="f"><label for="nm">Name</label><input id="nm" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="your name"></div>
+      <p class="hint" id="nh" hidden>3 to 20 characters. Letters, numbers, _ and . only.</p>
+      <div class="f pw"><label for="pw">Password</label><input id="pw" name="password" type="password" autocomplete="current-password" maxlength="64" placeholder="password"><button type="button" class="eye" id="eye">Show</button></div>
+      <p class="hint" id="ph" hidden>At least 6 characters.</p>
+      <p class="err" id="err" role="alert"></p>
+      <button class="go" id="go" type="submit">Log in</button>
+    </form>
+  </div>
+  <a class="back" href="index.html">Back to store</a>
+</main>
+
+<script src="data.js?v=7" onerror="(window.__miss=1)"></script>
+<script src="login.js?v=1"></script>
+</body>
+</html>

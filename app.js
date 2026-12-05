@@ -145,8 +145,37 @@ function addToCart(id) {
   syncCart();
 }
 
+/* ---------- login gate (auth.js thakle order er age login lagbe) ---------- */
+function needLogin() { return !!window.SK_AUTH && !window.SK_USER; }
+function saveCartForLogin() {
+  try { localStorage.setItem("sk_cart", JSON.stringify({ c: CART, o: CART_ORDER })); localStorage.setItem("sk_after", "1"); } catch (e) {}
+}
+function loginGate() {
+  saveCartForLogin();
+  clearTimeout(toastT); $("#toast").classList.remove("on");
+  shBody.innerHTML =
+    '<div class="mh"><h3>Log in to order</h3><button class="x" data-close aria-label="Close">✕</button></div>' +
+    '<p class="note" style="margin:6px 0 18px;text-align:left">Please log in or create an account first. Your selected packs will stay in your order.</p>' +
+    '<a class="send" href="login.html" style="display:flex;text-decoration:none;justify-content:center">Log in / Sign up</a>' +
+    '<button class="more" type="button" data-close>Keep browsing</button>';
+  openSheet();
+}
+function restoreCart() {
+  var raw = null, after = null;
+  try { raw = localStorage.getItem("sk_cart"); after = localStorage.getItem("sk_after"); localStorage.removeItem("sk_cart"); localStorage.removeItem("sk_after"); } catch (e) {}
+  if (!raw) return;
+  var d; try { d = JSON.parse(raw); } catch (e) { return; }
+  ((d && d.o) || []).forEach(function (id) {
+    var n = d.c && d.c[id];
+    if (ITEMS[id] && n > 0 && !CART[id]) { CART[id] = Math.min(99, n | 0); CART_ORDER.push(id); }
+  });
+  syncCart();
+  if (after && cartCount()) setTimeout(function () { if (!needLogin()) openCart(); else syncCart(); }, 500);
+}
+
 function openCart() {
   if (!cartCount()) return;
+  if (needLogin()) { loginGate(); return; }
   clearTimeout(toastT); $("#toast").classList.remove("on");
   var saved = "", savedWp = ""; try { saved = localStorage.getItem("sk_uid") || ""; savedWp = localStorage.getItem("sk_wp") || ""; } catch (e) {}
   var can = !!S.whatsapp;
@@ -229,6 +258,7 @@ function openCart() {
   q(".send").addEventListener("click", function () {
     var v = uid.value.trim();
     if (!cartCount()) return;
+    if (needLogin()) { loginGate(); return; }
     if (!/^\d{6,14}$/.test(v)) { err.textContent = "Enter a valid Game ID, 6 to 14 digits."; vib(30); return; }
     if (UIDAPI && !(ver && ver.uid === v)) { err.textContent = "Press Check first. The player name must show up."; vib(30); return; }
     var wpv = wp.value.trim();
@@ -282,6 +312,7 @@ safe(function () {
   buildCats();
   var first = CATS.filter(function (c) { return readList(c.key); })[0];
   showCat(first ? first.key : "topup", false);
+  restoreCart();
 }, "build");
 
 safe(function () {

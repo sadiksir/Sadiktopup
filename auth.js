@@ -27,11 +27,19 @@
     ".acct .dot{width:8px;height:8px;border-radius:50%;background:#19e07a;box-shadow:0 0 8px #19e07a;flex:none}" +
     ".acct .mn{position:absolute;right:0;top:46px;min-width:170px;padding:8px;border-radius:16px;border:1px solid rgba(185,255,74,.2);background:#0a110c;box-shadow:0 18px 50px rgba(0,0,0,.6);z-index:60}" +
     ".acct .mn p{padding:6px 10px;font-size:12px;color:#9fb5a2}" +
+    ".acct .mn a{display:block;padding:11px 10px;border-radius:10px;color:#eef8ee;font:700 14px Manrope,system-ui,sans-serif;text-decoration:none}.acct .mn a:hover{background:rgba(185,255,74,.1)}" +
     ".acct .mn button{width:100%;padding:11px 10px;border:0;border-radius:10px;background:none;color:#ff7a8a;font:700 14px Manrope,system-ui,sans-serif;text-align:left;cursor:pointer}" +
     ".acct .mn button:hover{background:rgba(255,122,138,.1)}" +
     "@media(max-width:520px){.acct>a,.acct>button{padding:0 12px;max-width:110px;font-size:13px}}";
   document.head.appendChild(st);
 
+  function post(path, body) {
+    var h = { "Content-Type": "application/json" }, t = get("sk_token");
+    if (t) h.Authorization = "Bearer " + t;
+    return fetch(api + path, { method: "POST", headers: h, body: JSON.stringify(body || {}), keepalive: true });
+  }
+  // app.js order pathanor somoy eta dhore history te rakhe (fail korle order atkabe na)
+  window.SK_AUTH = { api: api, logOrder: function (o) { if (!get("sk_token")) return; try { post("/order", o).catch(function () {}); } catch (e) {} } };
   var box = document.createElement("div");
   box.className = "acct";
   var sup = document.getElementById("sup");
@@ -47,7 +55,7 @@
       return;
     }
     box.innerHTML = '<button type="button" aria-haspopup="true"><i class="dot"></i><span class="nm">' + esc(u) + '</span></button>' +
-      '<div class="mn" hidden><p>Logged in as <b>' + esc(u) + '</b></p><button type="button" data-out>Log out</button></div>';
+      '<div class="mn" hidden><p>Logged in as <b>' + esc(u) + '</b></p><a href="profile.html">My profile</a><button type="button" data-out>Log out</button></div>';
     var b = box.querySelector("button"), m = box.querySelector(".mn");
     b.addEventListener("click", function (e) { e.stopPropagation(); m.hidden = !m.hidden; });
     box.querySelector("[data-out]").addEventListener("click", logout);
@@ -75,7 +83,13 @@
         if (r.status === 401) { del("sk_token"); del("sk_user"); render(); return null; }
         return r.status === 200 ? r.json() : null;
       })
-      .then(function (d) { if (d && d.name) { set("sk_user", d.name); render(); } })
+      .then(function (d) {
+        if (!d || !d.name) return;
+        set("sk_user", d.name); render();
+        // profile e rakha Game ID / WhatsApp order form e nijei boshbe (notun device e-o)
+        if (d.wa && !get("sk_wp")) set("sk_wp", d.wa);
+        if (d.uid && !get("sk_uid")) set("sk_uid", d.uid);
+      })
       .catch(function () {});
   }
 })();

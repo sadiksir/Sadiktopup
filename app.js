@@ -270,6 +270,12 @@ function openCart() {
     var w = null; try { w = window.open(url, "_blank"); } catch (e) {}
     if (!w) window.location.href = url;
     vib([20, 40, 20]);
+    try {
+      if (window.SK_AUTH && window.SK_AUTH.logOrder) window.SK_AUTH.logOrder({
+        items: CART_ORDER.map(function (id) { var it = ITEMS[id]; return { n: itemName(it), q: CART[id], p: it.price }; }),
+        total: cartTotal(), uid: v, wa: wpv
+      });
+    } catch (e) {}
     CART = {}; CART_ORDER = []; syncCart();
     shBody.innerHTML =
       '<div class="fin"><div class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></div><h3>Order ready</h3>' +

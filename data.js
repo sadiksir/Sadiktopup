@@ -7,7 +7,7 @@ SK.site = {
 
   /* WhatsApp number (country code shoho, + chhara). Example: 8801XXXXXXXXX
      Faka thakle order button kaj korbe na ar Support button dekhabe na. */
-  whatsapp: "",
+  whatsapp: "01341862317",
 
   /* UID Check API (apnar Cloudflare Worker URL). Faka rakhle Check button thakbe na.
      Kaj korle UID check kore player er nam dekhabe, ar WhatsApp order e nam jabe. */

@@ -16,7 +16,7 @@ SK.site = {
 
   /* Live visitor counter (optional). Cloudflare Worker URL boshan.
      Faka rakhle ba visitors.js file na thakle kichu dekhabe na. */
-  visitorApi: "",
+  visitorApi: "sk-visitors.sadiksir36.workers.dev",
 
   /* Hero er niche ekta ekta kore ghure ashbe */
   updates: [

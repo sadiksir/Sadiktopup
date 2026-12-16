@@ -14,7 +14,8 @@
    ===================================================== */
 window.SK = window.SK || {};
 SK.banners = [
-  // { img: "img/banner1.jpg", cat: "topup" },
-  // { img: "img/banner2.jpg", cat: "member" },
-  // { img: "img/banner3.jpg", link: "https://facebook.com/yourpage" },
+  { img: "slide1.jpg", cat: "topup" },
+  { img: "slide2.jpg", cat: "member" },
+  { img: "slide3.jpg", cat: "level" }
+  // { img: "slide4.jpg", link: "https://facebook.com/yourpage" },
 ];

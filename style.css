@@ -284,7 +284,8 @@ body.hascart{padding-bottom:calc(150px + var(--safe))}
   .bar{padding:0 max(24px,calc((100% - 1080px) / 2 + 16px))}
   .nv{display:flex}
   .bnv{display:none}
-  .sl{aspect-ratio:16/5.4}
+  .car{max-width:900px;margin-left:auto;margin-right:auto}
+  .sl{aspect-ratio:2/1}
   .ar{display:flex}
   .cat-row{grid-template-columns:repeat(4,1fr);gap:14px}
   .bc .fb{padding:20px}

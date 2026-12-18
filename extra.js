@@ -27,24 +27,24 @@ SK.extra = {
 
   /* Jogajoger link. Shudhu jegulo dite chan segulo likhun. */
   contact: {
-    telegram: "",    /* jemon: "t.me/yourname" */
+    telegram: "t.me/Sadik_baiya",    /* jemon: "t.me/yourname" */
     facebook: "",    /* jemon: "facebook.com/yourpage" */
-    email: "",       /* jemon: "support@yoursite.com" */
-    phone: ""        /* jemon: "01XXXXXXXXX" */
+    email: "boomg3156@gmail.com",       /* jemon: "support@yoursite.com" */
+    phone: "01341682317"        /* jemon: "01XXXXXXXXX" */
   },
-  hours: "",         /* jemon: "Support 8AM - 10PM" */
+  hours: "11AM-8PM",         /* jemon: "Support 8AM - 10PM" */
 
   /* Payment. Number likhle oi method order e dekhabe. Number faka thakle dekhabe na.
      Customer ei number e taka pathabe, tarpor Transaction ID dibe, ta WhatsApp e apnar kache jabe.
      kind: "Send Money" ba "Payment" ba "Cash Out" - jeta apnar number er jonno.
      Logo: bkash.png, nagad.png, rocket.png (index.html er pashe thakle nijei boshbe). */
   payments: [
-    { id: "bkash",  name: "bKash",  number: "", kind: "Send Money" },
-    { id: "nagad",  name: "Nagad",  number: "", kind: "Send Money" },
-    { id: "rocket", name: "Rocket", number: "", kind: "Send Money" }
+    { id: "bkash",  name: "bKash",  number: "01761645666", kind: "Send Money" },
+    { id: "nagad",  name: "Nagad",  number: "01761645666", kind: "Send Money" },
+    { id: "rocket", name: "Rocket", number: "01761645666", kind: "Send Money" }
   ],
 
   /* App download. APK file ta index.html er pashe upload kore nam likhun.
      Jemon: apk: "sk-store.apk"   Faka thakle "App coming soon" dekhabe. */
-  apk: ""
+  apk: "sk-store.apk"
 };
